@@ -153,6 +153,14 @@ input[type=range]{width:100%}
 .result-panel .grid{margin-top:12px}
 .result-panel .grid #process{grid-column:1/-1;font-size:15px;padding:13px}
 .footer-note{margin:0 4px;padding:8px 0 0;font-size:11px;opacity:.78}
+.viewer.empty{min-height:220px;aspect-ratio:auto}
+.viewer.empty:after{content:"Добавь изображение";position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;letter-spacing:.2px;pointer-events:none}
+.viewer.empty .split,.viewer.empty .tag{display:none}
+.viewer.empty img{display:none}
+html[data-theme="light"] .viewer{background:#111217}
+html[data-theme="light"] .tag{color:#fff}
+html[data-theme="light"] .knob{background:#1d1a22;color:#fff}
+
 @media(min-width:1180px){
   .settings-panel .tabs#ratios{grid-template-columns:1fr 1fr}
   .settings-panel .tabs#scales{grid-template-columns:1fr 1fr}
@@ -183,7 +191,14 @@ input[type=range]{width:100%}
   .footer-note{order:5}
   .drop{min-height:108px;padding:18px 10px;border-radius:13px}
   .dropicon{font-size:24px}
-  .viewer{aspect-ratio:4/5;max-height:64vh;border-radius:13px}
+  .viewer{aspect-ratio:1/1;max-height:52vh;border-radius:13px}
+  .viewer.empty{height:190px;min-height:190px;aspect-ratio:auto}
+  #eraserCanvas{max-height:46vh}
+  .eraser-panel .hint:first-of-type{margin-top:4px}
+  .eraser-panel .row{gap:6px}
+  .eraser-panel .grid{gap:6px}
+  .settings-panel{padding-top:11px;padding-bottom:11px}
+  .settings-panel h2{margin-bottom:8px}
   .thumbgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
   .filetile img{height:54px}
   .result-panel .grid{grid-template-columns:1fr 1fr;gap:6px}
@@ -200,18 +215,19 @@ input[type=range]{width:100%}
   .thumbgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .grid{gap:7px}
   button,select{padding:10px}
-  .viewer{aspect-ratio:1/1}
+  .viewer{aspect-ratio:1/1;max-height:50vh}
+  .result-panel .grid button,.eraser-panel button{font-size:13px}
 }
 </style></head><body><main><header><span class="brandmark">P</span><div><h1>PixelRestore <span style="color:#aaa1ff">AI</span></h1><small>v0.7 Beta · офлайн-редактор · без загрузки на сервер</small></div></header>
 <div class="themebar"><label for="themeSelect" style="margin:0">Тема</label><select id="themeSelect" aria-label="Тема оформления"><option value="system">Системная</option><option value="dark">Dark Glass</option><option value="light">Cream Light</option></select></div><section class="panel upload-panel"><div class="line"><h2>Изображения <span id="count" class="pill">0</span></h2><button id="add" class="mini">＋ Добавить</button></div><input id="upload" type="file" accept="image/*" multiple hidden><div id="empty" class="drop" role="button" tabindex="0"><div class="dropicon">＋</div><strong>Добавить изображения</strong><small>Фото, арты и обои · любое количество</small></div><div id="files" class="thumbgrid"></div><p class="hint" id="duplicates"></p></section>
 <section class="panel settings-panel"><h2>Формат результата</h2><div class="tabs" id="ratios"><button data-r="original" class="active">Оригинал</button><button data-r="1">Аватар 1:1</button><button data-r="0.5625">Телефон 9:16</button><button data-r="1.7777777778">ПК 16:9</button></div><div id="cropTools" hidden><p class="hint">Передвигай точку на картинке, чтобы сохранить нужную область при обрезке.</p><canvas id="focus"></canvas></div><div class="line" style="margin-top:14px"><h2>Smart Auto</h2><span class="pill">Включён ✓</span></div><p class="hint" id="analysis">Добавь изображение для анализа.</p><label>Увеличение</label><div class="tabs" id="scales"><button data-s="auto" class="active">Авто</button><button data-s="1">1× · размер</button><button data-s="2">2× · больше</button><button data-s="4">4× · максимум</button></div><p class="hint" id="scaleHint">Авто учитывает размер исходника и возможности браузера.</p></section>
-<section class="panel result-panel"><div class="line"><h2>Результат</h2><span class="pill" id="sizeinfo">Нет изображения</span></div><div class="viewer" id="viewer"><img id="before" alt="Оригинал"><img id="after" class="after" alt="Результат"><div id="split" class="split"><span class="knob">◀▶</span></div><span class="tag left">До</span><span class="tag right">После</span></div><p class="hint">Двигай белую линию пальцем, чтобы сравнить. Сначала нажми «Улучшить».</p><div class="grid"><button id="process" class="primary">✦ Улучшить</button><button id="save">Сохранить PNG</button><button id="batch">Обработать всё → ZIP</button><button id="eraseToggle">Ластик объектов</button></div><div class="progress"><div id="bar"></div></div><p id="status" role="status">Готов к работе.</p></section>
+<section class="panel result-panel"><div class="line"><h2>Результат</h2><span class="pill" id="sizeinfo">Нет изображения</span></div><div class="viewer empty" id="viewer"><img id="before" alt="" aria-label="Оригинал"><img id="after" class="after" alt="" aria-label="Результат"><div id="split" class="split"><span class="knob">◀▶</span></div><span class="tag left">До</span><span class="tag right">После</span></div><p class="hint">Двигай белую линию пальцем, чтобы сравнить. Сначала нажми «Улучшить».</p><div class="grid"><button id="process" class="primary">✦ Улучшить</button><button id="save">Сохранить PNG</button><button id="batch">Обработать всё → ZIP</button><button id="eraseToggle">Ластик объектов</button></div><div class="progress"><div id="bar"></div></div><p id="status" role="status">Готов к работе.</p></section>
 <section class="panel eraser-panel" id="eraserPanel" hidden><h2>Удаление объектов и надписей</h2><p class="hint">Закрась объект пальцем. Затем нажми «Удалить выделенное». Это локальное приближённое восстановление соседними пикселями, не нейросетевой inpainting. На сложных фонах возможны артефакты.</p><canvas id="eraserCanvas"></canvas><div class="row"><label for="brush">Кисть <span id="brushValue">20</span> px</label><input id="brush" type="range" min="5" max="80" value="20"></div><div class="grid"><button id="clearMask">Очистить выделение</button><button id="erase" class="primary">Удалить выделенное</button></div><div class="grid" style="margin-top:9px"><button id="undo" disabled>↶ Отменить</button><button id="redo" disabled>↷ Повторить</button></div><button id="resetEdit" style="width:100%;margin-top:9px">Сбросить изменения</button><p class="hint">Ластик — экспериментальный. Не выделяй большую часть картинки: без AI-модели сложный фон не восстановить достоверно.</p></section>
 <p class="hint footer-note">Важно: v0.7 Beta использует локальный анализ, фильтры и интерполяцию. Нейросетевые модели пока не встроены: функции работают на локальных алгоритмах. Не путай обычное увеличение с AI-апскейлингом. Обработка больших картинок ограничена памятью браузера Android.</p></main><script>(()=>{'use strict';
 const $=id=>document.getElementById(id);
 const themeSelect=$('themeSelect');let theme='system';try{theme=localStorage.getItem('pixelrestore-theme')||'system'}catch(e){}themeSelect.value=theme;
 function applyTheme(v){document.documentElement.dataset.theme=v==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):v;try{localStorage.setItem('pixelrestore-theme',v)}catch(e){}}
-applyTheme(theme);themeSelect.onchange=()=>applyTheme(themeSelect.value);
+applyTheme(theme);themeSelect.onchange=()=>applyTheme(themeSelect.value);$('viewer').classList.add('empty');
 let items=[],selected=-1,ratio='original',busy=false,focus={x:.5,y:.5},currentURL='',resultURL='',eraserActive=false,mask=null,stroke=false,eraserBase=null,scaleMode="auto";
 const maxPixels=12500000;
 function safeScale(im){let {cw,ch}=crop(im),limit=Math.sqrt(maxPixels/(cw*ch));return Math.max(1,Math.min(4,Math.floor(limit)))}
@@ -230,7 +246,7 @@ function nameOf(s){return s.replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_')}
 async function fingerprint(file){let im=await image(file),c=document.createElement('canvas');c.width=16;c.height=16;let x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,16,16);let p=x.getImageData(0,0,16,16).data,hash='';for(let j=0;j<p.length;j+=4)hash+=((p[j]>>4).toString(16))+((p[j+1]>>4).toString(16))+((p[j+2]>>4).toString(16));return `${im.naturalWidth}x${im.naturalHeight}:`+hash}
 function refresh(){let h=$('files');h.replaceChildren();$('count').textContent=items.length;$('empty').hidden=items.length>0;items.forEach((it,i)=>{let b=document.createElement('button');b.className='filetile'+(i===selected?' chosen':'');let im=document.createElement('img');im.src=it.thumb;let t=document.createElement('span');t.textContent=it.file.name;b.append(im,t);if(it.duplicate){let d=document.createElement('em');d.textContent='Дубликат';b.append(d)}b.onclick=()=>pick(i);h.append(b)});$('duplicates').textContent=items.filter(x=>x.duplicate).length?`Дубликаты: ${items.filter(x=>x.duplicate).length} · пропускаются при пакетной обработке.`:''}
 function releaseURLs(){if(currentURL)URL.revokeObjectURL(currentURL);if(resultURL)URL.revokeObjectURL(resultURL);currentURL='';resultURL=''}
-async function pick(i){selected=i;let it=items[i];if(!it)return;releaseURLs();currentURL=URL.createObjectURL(it.file);$('before').src=currentURL;$('after').src=currentURL;it.img=it.img||await image(it.file);focus={x:.5,y:.5};analyze(it.img);drawFocus();refresh();if(it.result){resultURL=URL.createObjectURL(it.result);$('after').src=resultURL;$('sizeinfo').textContent=`${it.w} × ${it.h}`}else $('sizeinfo').textContent=`${it.img.naturalWidth} × ${it.img.naturalHeight}`;scaleInfo();syncHistory();say('Выбрано: '+it.file.name)}
+async function pick(i){selected=i;let it=items[i];if(!it)return;$('viewer').classList.remove('empty');releaseURLs();currentURL=URL.createObjectURL(it.file);$('before').src=currentURL;$('after').src=currentURL;it.img=it.img||await image(it.file);focus={x:.5,y:.5};analyze(it.img);drawFocus();refresh();if(it.result){resultURL=URL.createObjectURL(it.result);$('after').src=resultURL;$('sizeinfo').textContent=`${it.w} × ${it.h}`}else $('sizeinfo').textContent=`${it.img.naturalWidth} × ${it.img.naturalHeight}`;scaleInfo();syncHistory();say('Выбрано: '+it.file.name)}
 function openPicker(){$('upload').click()}$('add').onclick=openPicker;$('empty').onclick=openPicker;$('empty').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPicker()}};
 $('upload').onchange=async e=>{let files=[...e.target.files].filter(f=>f.type.startsWith('image/'));e.target.value='';if(!files.length)return;let first=items.length,known=new Map(items.map((it,i)=>[it.hash,i]));say('Проверяю изображения…');for(let f of files){try{let hash=await fingerprint(f),dup=known.has(hash);if(!dup)known.set(hash,items.length);let im=await image(f),c=document.createElement('canvas');c.width=90;c.height=90;c.getContext('2d').drawImage(im,0,0,90,90);items.push({file:f,hash,duplicate:dup,thumb:c.toDataURL('image/jpeg',.65),img:im,result:null})}catch(err){say(err.message)}}if(items.length>first)await pick(first);refresh()};
 function analyze(im){let c=document.createElement('canvas'),s=Math.min(1,192/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.max(1,Math.round(im.naturalWidth*s));c.height=Math.max(1,Math.round(im.naturalHeight*s));let x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);let p=x.getImageData(0,0,c.width,c.height).data,n=0,sum=0,sum2=0,col=0,edges=0,prev=0;for(let y=0;y<c.height;y+=2){prev=0;for(let xx=0;xx<c.width;xx+=2){let k=(y*c.width+xx)*4,r=p[k],g=p[k+1],b=p[k+2],l=.2126*r+.7152*g+.0722*b;sum+=l;sum2+=l*l;col+=Math.max(r,g,b)-Math.min(r,g,b);if(xx)edges+=Math.abs(l-prev);prev=l;n++}}let mean=sum/n,sd=Math.sqrt(Math.max(0,sum2/n-mean*mean)),detail=edges/n,color=col/n;let settings={bright:Math.max(-9,Math.min(12,(116-mean)*.14)),contrast:Math.max(-8,Math.min(12,(46-sd)*.20)),sat:color>70?-3:color<20?4:0,sharp:detail<7?.13:detail>26?.08:.16};items[selected].settings=settings;$('analysis').textContent=`Анализ: яркость ${Math.round(mean)}/255 · контраст ${Math.round(sd)} · детализация ${Math.round(detail)}. Коррекция ${Math.abs(settings.bright)<2&&Math.abs(settings.contrast)<2?'минимальная':'умеренная'}, без сильной перерезкости.`}
