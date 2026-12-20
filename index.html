@@ -18,7 +18,7 @@ main{
   width:min(1500px,100%);margin:0 auto;padding:14px;
   display:grid;grid-template-columns:250px minmax(420px,1fr) 280px;
   grid-template-areas:"head head head" "theme theme theme" "upload result settings" "upload eraser settings" "foot foot foot";
-  gap:10px;align-items:start
+  gap:8px;align-items:start
 }
 header{
   grid-area:head;height:54px;display:flex;align-items:center;gap:10px;padding:0 10px;
@@ -122,6 +122,10 @@ html[data-theme="light"] .knob{background:#1b1e23;color:#fff}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row>*{flex:1}
 .eraser-panel .grid{margin-top:7px}
 .eraser-panel #resetEdit{border-color:var(--line2)}
+.mobilebar{display:none}
+.settings-panel>h2,.settings-panel>.line{padding-bottom:8px;border-bottom:1px solid var(--line)}
+.settings-panel>label{color:var(--muted);font-size:11px}
+.result-panel>.line{padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:9px}
 [hidden]{display:none!important}
 
 @media(max-width:1050px){
@@ -146,7 +150,20 @@ html[data-theme="light"] .knob{background:#1b1e23;color:#fff}
   .result-panel{order:3}
   .settings-panel{order:4}
   #eraserPanel{order:5}
-  .footer-note{order:6}
+  .footer-note{order:6;margin-bottom:68px}
+  body{padding-bottom:62px}
+  .mobilebar{
+    display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:8px;right:8px;bottom:8px;z-index:100;
+    background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--line);border-radius:10px;
+    padding:5px;gap:4px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)
+  }
+  .mobilebar button{
+    padding:8px 3px;border:0;background:transparent;border-radius:6px;font-size:9px;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;gap:2px
+  }
+  .mobilebar button strong{font-size:16px;line-height:1;color:var(--fg);font-weight:500}
+  .mobilebar button.primary-mobile{background:var(--accent-soft);color:var(--fg)}
+  .mobilebar button.primary-mobile strong{color:#c7b4ff}
   .thumbgrid{grid-template-columns:1fr}
   .filetile{grid-template-columns:52px 1fr}
   .filetile img{width:52px;height:42px}
@@ -155,11 +172,7 @@ html[data-theme="light"] .knob{background:#1b1e23;color:#fff}
   .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
   .settings-panel .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
   .tabs button{font-size:10px;padding:8px 3px}
-  .result-panel .grid{grid-template-columns:1fr 1fr}
-  .result-panel .grid #process{grid-column:1/2}
-  .result-panel .grid #save{grid-column:2/3}
-  .result-panel .grid #batch{grid-column:1/2}
-  .result-panel .grid #eraseToggle{grid-column:2/3}
+  .result-panel .grid{display:none}
   #eraserCanvas{max-height:50vh}
   .hint{font-size:10px}
   button{padding:9px 8px}
@@ -176,11 +189,20 @@ html[data-theme="light"] .knob{background:#1b1e23;color:#fff}
 <section class="panel settings-panel"><h2>Формат результата</h2><div class="tabs" id="ratios"><button data-r="original" class="active">Оригинал</button><button data-r="1">Аватар 1:1</button><button data-r="0.5625">Телефон 9:16</button><button data-r="1.7777777778">ПК 16:9</button></div><div id="cropTools" hidden><p class="hint">Передвигай точку на картинке, чтобы сохранить нужную область при обрезке.</p><canvas id="focus"></canvas></div><div class="line" style="margin-top:14px"><h2>Smart Auto</h2><span class="pill">Включён ✓</span></div><p class="hint" id="analysis">Добавь изображение для анализа.</p><label>Увеличение</label><div class="tabs" id="scales"><button data-s="auto" class="active">Авто</button><button data-s="1">1× · размер</button><button data-s="2">2× · больше</button><button data-s="4">4× · максимум</button></div><p class="hint" id="scaleHint">Авто учитывает размер исходника и возможности браузера.</p></section>
 <section class="panel result-panel"><div class="line"><h2>Результат</h2><span class="pill" id="sizeinfo">Нет изображения</span></div><div class="viewer empty" id="viewer"><img id="before" alt="" aria-label="Оригинал"><img id="after" class="after" alt="" aria-label="Результат"><div id="split" class="split"><span class="knob">◀▶</span></div><span class="tag left">До</span><span class="tag right">После</span></div><p class="hint">Двигай белую линию пальцем, чтобы сравнить. Сначала нажми «Улучшить».</p><div class="grid"><button id="process" class="primary">Улучшить</button><button id="save">Сохранить PNG</button><button id="batch">Пакет → ZIP</button><button id="eraseToggle">Удаление объектов</button></div><div class="progress"><div id="bar"></div></div><p id="status" role="status">Готов к работе.</p></section>
 <section class="panel eraser-panel" id="eraserPanel" hidden><h2>Удаление объектов и надписей</h2><p class="hint">Закрась объект пальцем. Затем нажми «Удалить выделенное». Это локальное приближённое восстановление соседними пикселями, не нейросетевой inpainting. На сложных фонах возможны артефакты.</p><canvas id="eraserCanvas"></canvas><div class="row"><label for="brush">Кисть <span id="brushValue">20</span> px</label><input id="brush" type="range" min="5" max="80" value="20"></div><div class="grid"><button id="clearMask">Очистить выделение</button><button id="erase" class="primary">Удалить выделенное</button></div><div class="grid" style="margin-top:9px"><button id="undo" disabled>↶ Отменить</button><button id="redo" disabled>↷ Повторить</button></div><button id="resetEdit" style="width:100%;margin-top:9px">Сбросить изменения</button><p class="hint">Ластик — экспериментальный. Не выделяй большую часть картинки: без AI-модели сложный фон не восстановить достоверно.</p></section>
-<p class="hint footer-note">Важно: v0.7 Beta использует локальный анализ, фильтры и интерполяцию. Нейросетевые модели пока не встроены: функции работают на локальных алгоритмах. Не путай обычное увеличение с AI-апскейлингом. Обработка больших картинок ограничена памятью браузера Android.</p></main><script>(()=>{'use strict';
+<nav class="mobilebar" aria-label="Основные действия">
+<button id="mProcess" class="primary-mobile"><strong>✦</strong><span>Улучшить</span></button>
+<button id="mSave"><strong>⇩</strong><span>Сохранить</span></button>
+<button id="mErase"><strong>⌫</strong><span>Удаление</span></button>
+<button id="mSettings"><strong>☷</strong><span>Настройки</span></button>
+</nav><p class="hint footer-note">Важно: v0.7 Beta использует локальный анализ, фильтры и интерполяцию. Нейросетевые модели пока не встроены: функции работают на локальных алгоритмах. Не путай обычное увеличение с AI-апскейлингом. Обработка больших картинок ограничена памятью браузера Android.</p></main><script>(()=>{'use strict';
 const $=id=>document.getElementById(id);
 const themeSelect=$('themeSelect');let theme='system';try{theme=localStorage.getItem('pixelrestore-theme')||'system'}catch(e){}themeSelect.value=theme;
 function applyTheme(v){document.documentElement.dataset.theme=v==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):v;try{localStorage.setItem('pixelrestore-theme',v)}catch(e){}}
 applyTheme(theme);themeSelect.onchange=()=>applyTheme(themeSelect.value);$('viewer').classList.add('empty');
+$('mProcess').onclick=()=>$('process').click();
+$('mSave').onclick=()=>$('save').click();
+$('mErase').onclick=()=>$('eraseToggle').click();
+$('mSettings').onclick=()=>document.querySelector('.settings-panel').scrollIntoView({behavior:'smooth',block:'start'});
 let items=[],selected=-1,ratio='original',busy=false,focus={x:.5,y:.5},currentURL='',resultURL='',eraserActive=false,mask=null,stroke=false,eraserBase=null,scaleMode="auto";
 const maxPixels=12500000;
 function safeScale(im){let {cw,ch}=crop(im),limit=Math.sqrt(maxPixels/(cw*ch));return Math.max(1,Math.min(4,Math.floor(limit)))}
