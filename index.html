@@ -150,11 +150,11 @@ html[data-theme="light"] .knob{background:#1b1e23;color:#fff}
   .themebar:before{content:"STUDIO";font-size:9px;letter-spacing:1.4px}
   .themebar label{display:none}
   .themebar select{min-width:105px;padding:6px 24px 6px 8px;font-size:11px}
-  .panel{border-radius:8px;padding:10px}
+  .panel{border-radius:8px;padding:9px}
   .upload-panel{order:2}
   .result-panel{order:3}
-  .settings-panel{order:4;display:none}
-  .settings-panel.mobile-open{display:block}
+  main > .settings-panel{order:4;display:none!important}
+  main > .settings-panel.mobile-open{display:block!important}
   #eraserPanel{order:5}
   .footer-note{order:6;margin:2px 4px 68px;font-size:9px;opacity:.55}
   body{padding-bottom:62px}
@@ -174,7 +174,7 @@ html[data-theme="light"] .knob{background:#1b1e23;color:#fff}
   .filetile{grid-template-columns:52px 1fr}
   .filetile img{width:52px;height:42px}
   .viewer{aspect-ratio:4/3;max-height:50vh}
-  .viewer.empty{height:150px;min-height:150px}
+  .viewer.empty{height:118px;min-height:118px}
   .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
   .settings-panel .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
   .tabs button{font-size:10px;padding:8px 3px}
