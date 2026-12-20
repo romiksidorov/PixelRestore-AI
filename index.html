@@ -1,10 +1,208 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelRestore AI v0.7 Beta</title><style>:root{color-scheme:dark;--bg:#0b0d13;--fg:#eeeef6;--panel:#171a25;--border:#303344;--button:#292c3d;--button-border:#45485d;--accent:#7869ec;--hint:#a1a4b8}html[data-theme="light"]{color-scheme:light;--bg:#f8f1e8;--fg:#342b2b;--panel:#fffaf4;--border:#e8d9cc;--button:#f1e5dc;--button-border:#dbc9bd;--accent:#df816e;--hint:#776b68}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif}main{max-width:720px;margin:auto;padding:18px 15px 65px}header{display:flex;align-items:center;gap:10px;margin-bottom:18px}h1{font-size:22px;margin:0}small,.muted{color:var(--hint)}h2{font-size:15px;margin:0 0 10px}.panel{background:var(--panel);border:1px solid var(--border);backdrop-filter:blur(14px);border-radius:17px;padding:15px;margin:13px 0}button,select,input[type=range]{accent-color:#a49aff}button,select{background:var(--button);border:1px solid var(--button-border);border-radius:11px;color:var(--fg);padding:11px 12px;font:inherit}button{cursor:pointer}button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:650}button:disabled{opacity:.45}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid button{width:100%}.active{outline:2px solid #b5adff}input[type=file]{width:100%;margin:9px 0}label{display:block;margin:12px 0 5px}input[type=range]{width:100%}.line{display:flex;justify-content:space-between;gap:10px;align-items:center}select{max-width:100%;width:100%}.preview{position:relative;background:#0b0c11;border-radius:12px;overflow:hidden;min-height:170px;display:flex;align-items:center;justify-content:center}.preview canvas{display:block;max-width:100%;max-height:55vh;object-fit:contain}.compare{position:absolute;inset:0;overflow:hidden;pointer-events:none}.compare img{width:100%;height:100%;object-fit:contain}#status{white-space:pre-line;color:#b4b9d0;margin:12px 0}.pill{font-size:12px;color:#a7a5ff}.note{font-size:12px;line-height:1.5;color:#a5a8bc}#files{font-size:12px;max-height:130px;overflow:auto}#files div{padding:4px 0;border-bottom:1px solid #2c2d39}.mini{font-size:13px;padding:7px 10px;background:#272a38}.drop{border:1px dashed #595875;background:#1e2030;border-radius:14px;padding:23px 12px;display:flex;align-items:center;flex-direction:column;gap:7px;cursor:pointer;text-align:center}.dropicon{font-size:25px;color:#aaa1ff}.drop small{display:block}.thumbgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}.filetile{padding:3px;min-width:0;overflow:hidden;background:#232534;border:1px solid #3a3b4b}.filetile.chosen{border-color:#b5adff}.filetile img{width:100%;height:65px;object-fit:cover;border-radius:6px;display:block}.filetile span{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:10px;color:#b7b8c8;margin-top:4px}[hidden]{display:none!important}#analysis{line-height:1.6} 
-.tabs{display:flex;gap:7px;flex-wrap:wrap}.tabs button{flex:1;font-size:12px;padding:10px 4px}.tabs button.active{background:var(--accent);color:white}.viewer{position:relative;width:100%;aspect-ratio:4/3;background:#0b0c11;overflow:hidden;touch-action:none;border-radius:12px}.viewer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}.viewer .after{clip-path:inset(0 0 0 50%)}.split{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 6px #000}.knob{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#fff;color:#181825;padding:9px;font-size:14px}.tag{position:absolute;top:9px;background:#111b;padding:5px 8px;border-radius:8px;font-size:12px;pointer-events:none}.tag.left{left:9px}.tag.right{right:9px}.viewer canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.hint{font-size:12px;color:var(--hint);line-height:1.5}.filetile{position:relative}.filetile em{position:absolute;top:4px;right:4px;background:#292c3de0;font-size:10px;padding:2px;border-radius:4px}.progress{height:5px;background:#303244;border-radius:8px;overflow:hidden}.progress div{height:100%;background:#998aff;width:0%}#focus{width:100%;height:180px;object-fit:contain;background:#0b0c11;border-radius:10px;touch-action:none}#eraserCanvas{width:100%;height:auto;max-height:55vh;object-fit:contain;background:#101017;touch-action:none;border-radius:10px}html[data-theme="light"] .drop{background:#f5ebe2;border-color:#d8bfb2}html[data-theme="light"] .filetile{background:#f4e9e0;color:#342b2b}html[data-theme="light"] .pill{color:#b76552}html[data-theme="light"] .viewer{background:#e8ddd5}html[data-theme="light"] #status{color:#665e59}.themebar{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-bottom:10px}.themebar select{width:auto;font-size:13px;padding:7px 10px}.glass{background:color-mix(in srgb,var(--panel) 85%,transparent)}@media(max-width:380px){.tabs button{font-size:11px}} </style></head><body><main><header><span style="font-size:29px;color:#aa9cff">✦</span><div><h1>PixelRestore <span style="color:#aaa1ff">AI</span></h1><small>v0.7 Beta · офлайн-редактор · без загрузки на сервер</small></div></header>
-<div class="themebar"><label for="themeSelect" style="margin:0">Тема</label><select id="themeSelect" aria-label="Тема оформления"><option value="system">Системная</option><option value="dark">Dark Glass</option><option value="light">Cream Light</option></select></div><section class="panel"><div class="line"><h2>Изображения <span id="count" class="pill">0</span></h2><button id="add" class="mini">＋ Добавить</button></div><input id="upload" type="file" accept="image/*" multiple hidden><div id="empty" class="drop" role="button" tabindex="0"><div class="dropicon">＋</div><strong>Добавить изображения</strong><small>Фото, арты и обои · любое количество</small></div><div id="files" class="thumbgrid"></div><p class="hint" id="duplicates"></p></section>
-<section class="panel"><h2>Формат результата</h2><div class="tabs" id="ratios"><button data-r="original" class="active">Оригинал</button><button data-r="1">Аватар 1:1</button><button data-r="0.5625">Телефон 9:16</button><button data-r="1.7777777778">ПК 16:9</button></div><div id="cropTools" hidden><p class="hint">Передвигай точку на картинке, чтобы сохранить нужную область при обрезке.</p><canvas id="focus"></canvas></div><div class="line" style="margin-top:14px"><h2>Smart Auto</h2><span class="pill">Включён ✓</span></div><p class="hint" id="analysis">Добавь изображение для анализа.</p><label>Увеличение</label><div class="tabs" id="scales"><button data-s="auto" class="active">Авто</button><button data-s="1">1× · размер</button><button data-s="2">2× · больше</button><button data-s="4">4× · максимум</button></div><p class="hint" id="scaleHint">Авто учитывает размер исходника и возможности браузера.</p></section>
-<section class="panel"><div class="line"><h2>Результат</h2><span class="pill" id="sizeinfo">Нет изображения</span></div><div class="viewer" id="viewer"><img id="before" alt="Оригинал"><img id="after" class="after" alt="Результат"><div id="split" class="split"><span class="knob">◀▶</span></div><span class="tag left">До</span><span class="tag right">После</span></div><p class="hint">Двигай белую линию пальцем, чтобы сравнить. Сначала нажми «Улучшить».</p><div class="grid"><button id="process" class="primary">✦ Улучшить</button><button id="save">Сохранить PNG</button><button id="batch">Обработать всё → ZIP</button><button id="eraseToggle">Ластик объектов</button></div><div class="progress"><div id="bar"></div></div><p id="status" role="status">Готов к работе.</p></section>
-<section class="panel" id="eraserPanel" hidden><h2>Удаление объектов и надписей</h2><p class="hint">Закрась объект пальцем. Затем нажми «Удалить выделенное». Это локальное приближённое восстановление соседними пикселями, не нейросетевой inpainting. На сложных фонах возможны артефакты.</p><canvas id="eraserCanvas"></canvas><div class="row"><label for="brush">Кисть <span id="brushValue">20</span> px</label><input id="brush" type="range" min="5" max="80" value="20"></div><div class="grid"><button id="clearMask">Очистить выделение</button><button id="erase" class="primary">Удалить выделенное</button></div><div class="grid" style="margin-top:9px"><button id="undo" disabled>↶ Отменить</button><button id="redo" disabled>↷ Повторить</button></div><button id="resetEdit" style="width:100%;margin-top:9px">Сбросить изменения</button><p class="hint">Ластик — экспериментальный. Не выделяй большую часть картинки: без AI-модели сложный фон не восстановить достоверно.</p></section>
-<p class="hint">Важно: v0.7 Beta использует локальный анализ, фильтры и интерполяцию. Нейросетевые модели пока не встроены: функции работают на локальных алгоритмах. Не путай обычное увеличение с AI-апскейлингом. Обработка больших картинок ограничена памятью браузера Android.</p></main><script>(()=>{'use strict';
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelRestore AI v0.7 Beta</title><style>
+:root{
+  color-scheme:dark;
+  --bg:#07080b;--bg2:#0d0f15;--fg:#f5f3fb;--muted:#9e9aaa;
+  --panel:rgba(19,20,27,.82);--panel2:rgba(29,29,39,.72);
+  --border:rgba(255,255,255,.10);--border-strong:rgba(191,164,255,.28);
+  --button:rgba(255,255,255,.055);--button-hover:rgba(255,255,255,.09);
+  --accent:#9b65ff;--accent2:#d5b7ff;--accent-soft:rgba(155,101,255,.16);
+  --shadow:0 24px 70px rgba(0,0,0,.40);--glass:blur(22px) saturate(135%);
+}
+html[data-theme="light"]{
+  color-scheme:light;--bg:#f5eee7;--bg2:#fff8f1;--fg:#2d2728;--muted:#7b6f6a;
+  --panel:rgba(255,250,245,.88);--panel2:rgba(255,244,235,.84);
+  --border:rgba(99,71,57,.13);--border-strong:rgba(220,125,99,.30);
+  --button:rgba(122,83,66,.055);--button-hover:rgba(122,83,66,.09);
+  --accent:#df7e69;--accent2:#f0aa94;--accent-soft:rgba(223,126,105,.14);
+  --shadow:0 22px 60px rgba(108,72,55,.12);
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{
+  margin:0;min-height:100vh;color:var(--fg);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(900px 430px at 12% -8%,rgba(139,102,255,.18),transparent 62%),
+    radial-gradient(820px 420px at 95% 9%,rgba(190,164,255,.09),transparent 66%),
+    linear-gradient(135deg,#07080b 0%,#0d0f14 46%,#07080a 100%);
+  overflow-x:hidden;
+}
+body:before,body:after{
+  content:"";position:fixed;z-index:-1;pointer-events:none;filter:blur(1px);opacity:.55;
+  width:75vw;height:20vw;border-radius:50%;border:1px solid rgba(255,255,255,.17);
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.01) 45%,rgba(130,93,255,.08));
+  transform:rotate(-10deg) skewX(-18deg);
+}
+body:before{left:-17vw;top:7vh;box-shadow:0 0 70px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.16)}
+body:after{right:-20vw;bottom:4vh;transform:rotate(12deg) skewX(20deg);opacity:.32}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(900px 430px at 12% -8%,rgba(244,171,145,.25),transparent 62%),
+    linear-gradient(135deg,#f8f0e8 0%,#fff9f4 55%,#f5ece3 100%);
+}
+html[data-theme="light"] body:before,html[data-theme="light"] body:after{border-color:rgba(185,121,98,.13);opacity:.18}
+main{
+  width:min(1580px,100%);margin:0 auto;padding:22px 22px 42px;
+  display:grid;grid-template-columns:minmax(230px,285px) minmax(430px,1fr) minmax(250px,310px);
+  grid-template-areas:"head head head" "theme theme theme" "upload result settings" "upload eraser settings" "foot foot foot";
+  gap:14px 16px;align-items:start;
+}
+header{
+  grid-area:head;display:flex;align-items:center;gap:13px;min-height:64px;padding:7px 2px 13px;
+  border-bottom:1px solid var(--border)
+}
+.brandmark{
+  width:42px;height:42px;display:grid;place-items:center;border-radius:14px;
+  background:linear-gradient(145deg,rgba(199,174,255,.22),rgba(126,74,245,.16));
+  border:1px solid var(--border-strong);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 8px 30px rgba(115,63,235,.15);
+  color:var(--accent2);font-size:24px;font-weight:800
+}
+h1{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:730}
+h1 span{color:var(--accent2)}
+header small{font-size:12px;color:var(--muted)}
+small,.muted,.hint{color:var(--muted)}
+h2{font-size:15px;margin:0 0 11px;letter-spacing:-.1px}
+.themebar{
+  grid-area:theme;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:-2px 0 0;
+}
+.themebar:before{content:"RESTORE  ·  ENHANCE  ·  REFINE";margin-right:auto;color:var(--muted);font-size:10px;letter-spacing:3px;padding-left:4px}
+.themebar label{margin:0;color:var(--muted);font-size:12px}
+.panel{
+  background:linear-gradient(150deg,var(--panel),color-mix(in srgb,var(--panel2) 88%,transparent));
+  border:1px solid var(--border);border-radius:20px;padding:16px;margin:0;
+  backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);box-shadow:var(--shadow);
+  position:relative;overflow:hidden
+}
+.panel:before{
+  content:"";position:absolute;left:14px;right:14px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);pointer-events:none
+}
+.upload-panel{grid-area:upload;position:sticky;top:14px}
+.settings-panel{grid-area:settings;position:sticky;top:14px}
+.result-panel{grid-area:result;min-width:0}
+#eraserPanel{grid-area:eraser;min-width:0}
+.footer-note{grid-area:foot}
+button,select,input[type=range]{accent-color:var(--accent)}
+button,select{
+  background:var(--button);border:1px solid var(--border);border-radius:12px;color:var(--fg);
+  padding:11px 12px;font:inherit;transition:.18s ease
+}
+button{cursor:pointer}
+button:hover{background:var(--button-hover);border-color:var(--border-strong)}
+button:active{transform:translateY(1px)}
+button.primary{
+  background:linear-gradient(135deg,#8454ee,#b56dff);border-color:rgba(220,196,255,.36);
+  color:white;font-weight:700;box-shadow:0 10px 30px rgba(131,73,238,.25),inset 0 1px 0 rgba(255,255,255,.25)
+}
+html[data-theme="light"] button.primary{background:linear-gradient(135deg,#de7b67,#f19d7f);box-shadow:0 10px 28px rgba(211,117,91,.20)}
+button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.line{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid button{width:100%}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.tabs button{width:100%;font-size:12px;padding:10px 7px;min-width:0}
+.tabs button.active,.active{
+  outline:none;border-color:var(--border-strong);
+  background:linear-gradient(145deg,var(--accent-soft),rgba(255,255,255,.035));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),0 0 18px color-mix(in srgb,var(--accent) 13%,transparent)
+}
+select{max-width:100%;width:100%}
+input[type=file]{width:100%;margin:9px 0}
+label{display:block;margin:12px 0 5px}
+input[type=range]{width:100%}
+.drop{
+  border:1px dashed color-mix(in srgb,var(--accent) 38%,var(--border));background:linear-gradient(145deg,var(--accent-soft),transparent);
+  border-radius:16px;padding:28px 12px;display:flex;align-items:center;flex-direction:column;gap:7px;
+  cursor:pointer;text-align:center;min-height:146px;justify-content:center
+}
+.drop:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent-soft) 75%,transparent)}
+.dropicon{font-size:29px;color:var(--accent2)}
+.drop small{display:block}
+.mini{font-size:12px;padding:7px 10px;background:var(--button)}
+.thumbgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.filetile{padding:4px;min-width:0;overflow:hidden;background:var(--button);border:1px solid var(--border);position:relative}
+.filetile.chosen{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)}
+.filetile img{width:100%;height:72px;object-fit:cover;border-radius:8px;display:block}
+.filetile span{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:10px;color:var(--muted);margin-top:4px}
+.filetile em{position:absolute;top:5px;right:5px;background:#16151de8;color:#ddd;font-size:9px;padding:3px 5px;border-radius:6px}
+[hidden]{display:none!important}
+#analysis{line-height:1.58}
+.hint{font-size:12px;line-height:1.55}
+.pill{font-size:11px;color:var(--accent2)}
+.viewer{
+  position:relative;width:100%;aspect-ratio:16/10;background:#050609;overflow:hidden;touch-action:none;border-radius:16px;
+  border:1px solid rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)
+}
+.viewer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.viewer .after{clip-path:inset(0 0 0 50%)}
+.split{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.88);box-shadow:0 0 10px rgba(255,255,255,.25)}
+.knob{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;
+  background:rgba(27,24,36,.92);border:1px solid rgba(255,255,255,.55);color:#fff;padding:9px;font-size:13px;
+  box-shadow:0 7px 24px rgba(0,0,0,.35)
+}
+.tag{position:absolute;top:10px;background:#0c0c10c7;padding:5px 9px;border:1px solid rgba(255,255,255,.08);border-radius:8px;font-size:11px;pointer-events:none}
+.tag.left{left:10px}.tag.right{right:10px}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#status{white-space:pre-line;color:var(--muted);margin:11px 0 0}
+.progress{height:4px;background:rgba(255,255,255,.07);border-radius:8px;overflow:hidden;margin-top:10px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%}
+#focus{width:100%;height:180px;object-fit:contain;background:#08090d;border-radius:12px;touch-action:none}
+#eraserCanvas{width:100%;height:auto;max-height:58vh;object-fit:contain;background:#08090d;touch-action:none;border-radius:13px}
+.settings-panel .line{margin-top:14px}
+.settings-panel .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.result-panel .grid{margin-top:12px}
+.result-panel .grid #process{grid-column:1/-1;font-size:15px;padding:13px}
+.footer-note{margin:0 4px;padding:8px 0 0;font-size:11px;opacity:.78}
+@media(min-width:1180px){
+  .settings-panel .tabs#ratios{grid-template-columns:1fr 1fr}
+  .settings-panel .tabs#scales{grid-template-columns:1fr 1fr}
+}
+@media(max-width:1040px){
+  main{
+    grid-template-columns:minmax(220px,280px) minmax(0,1fr);
+    grid-template-areas:"head head" "theme theme" "upload result" "settings result" "eraser eraser" "foot foot"
+  }
+  .upload-panel,.settings-panel{position:static}
+}
+@media(max-width:720px){
+  body:before,body:after{width:130vw;height:40vw;opacity:.22}
+  main{
+    display:flex;flex-direction:column;width:100%;padding:14px 12px 34px;gap:11px
+  }
+  header{width:100%;padding:4px 2px 11px;min-height:58px}
+  .brandmark{width:38px;height:38px;border-radius:12px}
+  h1{font-size:21px}
+  header small{font-size:11px}
+  .themebar{width:100%;order:0}
+  .themebar:before{display:none}
+  .themebar select{width:auto;min-width:128px}
+  .panel{width:100%;border-radius:18px;padding:14px;box-shadow:0 16px 44px rgba(0,0,0,.26)}
+  .upload-panel{order:1}
+  .result-panel{order:2}
+  .settings-panel{order:3}
+  #eraserPanel{order:4}
+  .footer-note{order:5}
+  .viewer{aspect-ratio:4/5;max-height:68vh}
+  .thumbgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .filetile img{height:58px}
+  .result-panel .grid{grid-template-columns:1fr 1fr}
+  .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tabs button{font-size:11px;padding:10px 4px}
+}
+@media(max-width:420px){
+  main{padding-left:9px;padding-right:9px}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .thumbgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid{gap:7px}
+  button,select{padding:10px}
+  .viewer{aspect-ratio:1/1}
+}
+</style></head><body><main><header><span class="brandmark">P</span><div><h1>PixelRestore <span style="color:#aaa1ff">AI</span></h1><small>v0.7 Beta · офлайн-редактор · без загрузки на сервер</small></div></header>
+<div class="themebar"><label for="themeSelect" style="margin:0">Тема</label><select id="themeSelect" aria-label="Тема оформления"><option value="system">Системная</option><option value="dark">Dark Glass</option><option value="light">Cream Light</option></select></div><section class="panel upload-panel"><div class="line"><h2>Изображения <span id="count" class="pill">0</span></h2><button id="add" class="mini">＋ Добавить</button></div><input id="upload" type="file" accept="image/*" multiple hidden><div id="empty" class="drop" role="button" tabindex="0"><div class="dropicon">＋</div><strong>Добавить изображения</strong><small>Фото, арты и обои · любое количество</small></div><div id="files" class="thumbgrid"></div><p class="hint" id="duplicates"></p></section>
+<section class="panel settings-panel"><h2>Формат результата</h2><div class="tabs" id="ratios"><button data-r="original" class="active">Оригинал</button><button data-r="1">Аватар 1:1</button><button data-r="0.5625">Телефон 9:16</button><button data-r="1.7777777778">ПК 16:9</button></div><div id="cropTools" hidden><p class="hint">Передвигай точку на картинке, чтобы сохранить нужную область при обрезке.</p><canvas id="focus"></canvas></div><div class="line" style="margin-top:14px"><h2>Smart Auto</h2><span class="pill">Включён ✓</span></div><p class="hint" id="analysis">Добавь изображение для анализа.</p><label>Увеличение</label><div class="tabs" id="scales"><button data-s="auto" class="active">Авто</button><button data-s="1">1× · размер</button><button data-s="2">2× · больше</button><button data-s="4">4× · максимум</button></div><p class="hint" id="scaleHint">Авто учитывает размер исходника и возможности браузера.</p></section>
+<section class="panel result-panel"><div class="line"><h2>Результат</h2><span class="pill" id="sizeinfo">Нет изображения</span></div><div class="viewer" id="viewer"><img id="before" alt="Оригинал"><img id="after" class="after" alt="Результат"><div id="split" class="split"><span class="knob">◀▶</span></div><span class="tag left">До</span><span class="tag right">После</span></div><p class="hint">Двигай белую линию пальцем, чтобы сравнить. Сначала нажми «Улучшить».</p><div class="grid"><button id="process" class="primary">✦ Улучшить</button><button id="save">Сохранить PNG</button><button id="batch">Обработать всё → ZIP</button><button id="eraseToggle">Ластик объектов</button></div><div class="progress"><div id="bar"></div></div><p id="status" role="status">Готов к работе.</p></section>
+<section class="panel eraser-panel" id="eraserPanel" hidden><h2>Удаление объектов и надписей</h2><p class="hint">Закрась объект пальцем. Затем нажми «Удалить выделенное». Это локальное приближённое восстановление соседними пикселями, не нейросетевой inpainting. На сложных фонах возможны артефакты.</p><canvas id="eraserCanvas"></canvas><div class="row"><label for="brush">Кисть <span id="brushValue">20</span> px</label><input id="brush" type="range" min="5" max="80" value="20"></div><div class="grid"><button id="clearMask">Очистить выделение</button><button id="erase" class="primary">Удалить выделенное</button></div><div class="grid" style="margin-top:9px"><button id="undo" disabled>↶ Отменить</button><button id="redo" disabled>↷ Повторить</button></div><button id="resetEdit" style="width:100%;margin-top:9px">Сбросить изменения</button><p class="hint">Ластик — экспериментальный. Не выделяй большую часть картинки: без AI-модели сложный фон не восстановить достоверно.</p></section>
+<p class="hint footer-note">Важно: v0.7 Beta использует локальный анализ, фильтры и интерполяцию. Нейросетевые модели пока не встроены: функции работают на локальных алгоритмах. Не путай обычное увеличение с AI-апскейлингом. Обработка больших картинок ограничена памятью браузера Android.</p></main><script>(()=>{'use strict';
 const $=id=>document.getElementById(id);
 const themeSelect=$('themeSelect');let theme='system';try{theme=localStorage.getItem('pixelrestore-theme')||'system'}catch(e){}themeSelect.value=theme;
 function applyTheme(v){document.documentElement.dataset.theme=v==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):v;try{localStorage.setItem('pixelrestore-theme',v)}catch(e){}}
