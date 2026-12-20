@@ -56,7 +56,7 @@ let known=new Uint8Array(mask.length),active=[];
 for(let i=0;i<mask.length;i++){known[i]=mask[i]?0:1;if(mask[i])active.push(i)}
 if(active.length>w*h*.35)return say('Слишком большая область. Выдели небольшой объект.');
 let pending=active;
-for(let pass=0;pass<Math.max(w,h)&&pending.length;pass++){
+const maxDiffusionPasses=Math.min(Math.max(w,h),256);for(let pass=0;pass<maxDiffusionPasses&&pending.length;pass++){
   let next=[],changes=[];
   for(let i of pending){let x=i%w,y=(i/w)|0,rs=0,gs=0,bs=0,weight=0;
     for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
